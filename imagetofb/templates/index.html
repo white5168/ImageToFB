@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>AI 圖片情境分析與 FB 發佈工具</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 載入 CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <main class="page">
+
+        <section class="card">
+
+            <div class="header">
+                <h1>AI 圖片情境分析與 FB 發佈工具</h1>
+                <p>
+                    上傳圖片後，系統會使用 AI 模型分析圖片情境，
+                    產生適合分享的繁體中文貼文，並可發佈到 FB 粉絲專頁。
+                </p>
+            </div>
+
+            <div class="setting-row">
+                <label for="providerSelect">AI 模型來源</label>
+                <select id="providerSelect">
+                    <option value="gemini">Gemini</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="ollama">Ollama 本機模型</option>
+                </select>
+                <p class="setting-hint">
+                    可用 .env 的 AI_PROVIDER 設定預設值，也可以在畫面中切換。
+                </p>
+            </div>
+
+            <div class="upload-box" id="uploadBox">
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    hidden
+                >
+
+                <div class="upload-content">
+                    <div class="upload-icon">+</div>
+                    <h2>點擊或拖曳圖片上傳</h2>
+                    <p>支援 JPG、JPEG、PNG、WEBP，建議圖片小於 5MB</p>
+                    <button type="button" class="btn secondary-btn" id="chooseImageBtn">
+                        選擇圖片
+                    </button>
+                </div>
+            </div>
+
+            <div class="status-message" id="statusMessage">
+                尚未選擇圖片
+            </div>
+
+            <div class="preview-section" id="previewSection">
+                <div class="image-preview-card">
+                    <h3>圖片預覽</h3>
+                    <img id="previewImage" src="" alt="圖片預覽">
+                </div>
+
+                <div class="result-card">
+                    <h3>AI 情境分析結果</h3>
+                    <textarea
+                        id="resultText"
+                        placeholder="AI 分析完成後，這裡會顯示可用於 FB 的貼文內容。你也可以手動修改後再發佈。"
+                    ></textarea>
+
+                    <div class="button-row">
+                        <button type="button" class="btn primary-btn" id="analyzeBtn">
+                            情境分析
+                        </button>
+
+                        <button type="button" class="btn secondary-btn" id="reanalyzeBtn">
+                            重新分析
+                        </button>
+
+                        <button type="button" class="btn fb-btn" id="postFbBtn">
+                            發送到 FB 粉絲專頁
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        window.DEFAULT_AI_PROVIDER = "{{ ai_provider }}";
+    </script>
+
+    <!-- 載入 JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
